@@ -1,18 +1,18 @@
 # Leader Teleop
 
-Leader Teleop maps joint motion from a Seeed Star Arm 102 leader to a reBot B601-DM follower. It supports live teleoperation, demonstration recording, and replay for robot imitation learning.
+Leader Teleop은 Seeed Star Arm 102 리더 팔의 관절 움직임을 reBot B601-DM 팔로워 팔에 매핑합니다. 로봇 모방학습을 위한 실시간 텔레오퍼레이션, 시연 녹화, 재생을 지원합니다.
 
-## How it works
+## 동작 방식
 
-The follower combines motor-side PD control with gravity feedforward computed by Pinocchio. The default model uses a +45° mounting roll and includes the wrist-mounted RealSense D435i in its mass model. The same follower controller can run against simulated motors in MuJoCo.
+팔로워는 모터 측 PD 제어에 Pinocchio로 계산한 중력 보상 피드포워드를 더해 제어합니다. 기본 모델은 장착 roll +45°를 사용하며, 손목에 장착한 RealSense D435i를 질량 모델에 포함합니다. 같은 팔로워 컨트롤러를 MuJoCo의 가상 모터에 연결해 실행할 수도 있습니다.
 
-## What it includes
+## 주요 기능
 
-- **Teleoperation** maps leader joint readings to follower targets and provides tools for calibration and motor-state monitoring.
-- **Recording and replay** capture joint states, transmitted targets, and camera frames, then replay saved actions. The project also includes a script for training an ACT policy on local demonstrations.
-- **Diagnostics** log leader input, motor feedback, outgoing commands, and state changes. Incident traces capture activity around detected faults.
-- **Simulation** connects the follower controller to virtual motors for testing. The [simulation documentation](sim/README.md) describes the external models used by the simulator.
+- **텔레오퍼레이션**: 리더의 관절 값을 팔로워 목표값으로 변환하며, 캘리브레이션과 모터 상태 모니터링 도구를 제공합니다.
+- **녹화 및 재생**: 관절 상태, 전송한 목표값, 카메라 프레임을 저장하고, 저장한 동작을 재생합니다. 로컬 시연 데이터로 ACT 정책을 학습하는 스크립트도 포함합니다.
+- **진단**: 리더 입력, 모터 피드백, 출력 명령, 상태 변화를 로그로 남깁니다. 감지된 고장 전후의 동작은 사고 추적(incident trace)으로 기록합니다.
+- **시뮬레이션**: 팔로워 컨트롤러를 가상 모터에 연결해 테스트합니다. 시뮬레이터가 사용하는 외부 모델은 [시뮬레이션 문서](sim/README.md)에 설명되어 있습니다.
 
-The repository builds on a pinned LeRobot revision. The [LeRobot patch](patches/rebot_b601_gravity_ff.patch) contains the project-specific controller changes, and `assets/` contains the URDF models used for gravity calculations. See [third-party notices](THIRD_PARTY.md) for model and license information.
+이 저장소는 특정 버전으로 고정한 LeRobot을 기반으로 합니다. 프로젝트 전용 컨트롤러 변경 사항은 [LeRobot 패치](patches/rebot_b601_gravity_ff.patch)에 있고, 중력 계산에 사용하는 URDF 모델은 `assets/`에 있습니다. 모델과 라이선스 정보는 [서드파티 고지](THIRD_PARTY.md)를 참고하세요.
 
-The documented validation covers virtual-motor tests and MuJoCo. Physical follower performance remains unverified for this version.
+문서화된 검증 범위는 가상 모터 테스트와 MuJoCo까지입니다. 이 버전의 실물 팔로워 성능은 검증되지 않았습니다.
